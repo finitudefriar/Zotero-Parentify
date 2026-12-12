@@ -1,14 +1,20 @@
 Parentify for Zotero
 
-A Zotero plugin designed to streamline attachment and parent item management.
-
-v1.0.2
-
-Zotero 10
-
-Desktop validation build
 
 
+Description: A Zotero plugin designed to streamline attachment and parent item management.
+
+
+
+Latest Version: 1.0.2
+
+
+
+Compatibility: Zotero 10
+
+
+
+\---
 
 
 
