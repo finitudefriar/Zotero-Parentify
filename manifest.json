@@ -1,0 +1,23 @@
+{
+  "manifest_version": 2,
+  "name": "Parentify for Zotero",
+  "version": "1.0.2",
+  "description": "Intelligent Parent Item Creation",
+  "applications": {
+    "zotero": {
+      "id": "parent-builder@harmoni.local",
+      "strict_min_version": "10.0.10",
+      "strict_max_version": "10.0.*",
+      "update_url": "https://parent-builder.invalid/updates.json"
+    }
+  },
+  "icons": {
+    "16": "icons/parentify-16.png",
+    "24": "icons/parentify-24.png",
+    "32": "icons/parentify-32.png",
+    "48": "icons/parentify-48.png",
+    "64": "icons/parentify-64.png",
+    "96": "icons/parentify-96.png",
+    "128": "icons/parentify-128.png"
+  }
+}

@@ -1,0 +1,6 @@
+#parentify-settings { gap: 12px; }
+#parentify-settings groupbox { margin: 4px 0; padding: 8px 10px; }
+#parentify-settings h2 { font-size: 1.08em; margin: 0 0 5px; }
+#parentify-settings .parentify-muted { opacity: .85; white-space: normal; margin: 4px 0; }
+#parentify-key { width: 13em; min-width: 8em; text-align: center; font-weight: 500; padding: 4px; }
+#parentify-diagnostics { box-sizing: border-box; width: 100%; font-family: monospace; resize: vertical; margin-block: 6px; }

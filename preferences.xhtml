@@ -1,0 +1,30 @@
+<vbox xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul" xmlns:html="http://www.w3.org/1999/xhtml" id="parentify-settings" class="main-section">
+  <description class="parentify-muted">Intelligent Parent Item Creation · Version 1.0.2</description>
+  <groupbox><label><html:h2>Keyboard shortcut</html:h2></label>
+    <checkbox id="parentify-enabled" label="Enable Build Parent Item shortcut"/>
+    <hbox align="center" class="parentify-controls">
+      <html:input id="parentify-key" type="text" readonly="readonly" aria-label="Keyboard shortcut"/>
+      <button id="parentify-record" label="Change…"/>
+      <button id="parentify-reset" label="Reset"/>
+    </hbox>
+    <description id="parentify-message" class="parentify-muted">Use Ctrl, Alt, or Meta with a letter. Escape cancels recording.</description>
+    <description class="parentify-muted">Avoid combinations used by Zotero, other plugins, or the operating system.</description>
+  </groupbox>
+  <groupbox><label><html:h2>Attachment management</html:h2></label>
+    <hbox align="center"><label value="Filename policy" control="parentify-filename"/>
+      <menulist id="parentify-filename"><menupopup><menuitem value="preserve" label="Preserve original filename"/><menuitem value="native" label="Follow Zotero naming convention"/></menupopup></menulist>
+    </hbox>
+    <description class="parentify-muted">The original attachment and its annotations are retained.</description>
+  </groupbox>
+  <groupbox><label><html:h2>Optional AI assistance</html:h2></label>
+    <description id="parentify-ai-status"/>
+    <hbox><button id="parentify-ai-config" label="Configure Gemini…"/><button id="parentify-ai-disable" label="Disable"/></hbox>
+    <description class="parentify-muted">Session-only credentials. Suggested identifiers require independent verification.</description>
+  </groupbox>
+  <groupbox><label><html:h2>Maintenance and diagnostics</html:h2></label>
+    <hbox><button id="parentify-recover" label="Resume operation…"/><button id="parentify-clear" label="Clear recovery history…"/></hbox>
+    <hbox><button id="parentify-refresh" label="Refresh diagnostics"/><button id="parentify-copy" label="Copy diagnostic report"/></hbox>
+    <html:textarea id="parentify-diagnostics" readonly="readonly" rows="12" aria-label="Diagnostic report"/>
+    <description class="parentify-muted">Reports contain integration states, not document text or API credentials.</description>
+  </groupbox>
+</vbox>
