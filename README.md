@@ -2,6 +2,10 @@
 
 Intelligent Parent Item Creation — desktop-validation build for Zotero 10.0.10 (64-bit), Windows. The plugin is standalone. This is an upgrade of Parentify 1.0.2 (and Zotero Parent Builder 1.0.1), using the same add-on ID and preference namespace. No hosted automatic update channel is configured.
 
+## Release history
+
+[What changed in 1.0.3](USER-RELEASE-CHANGELOG-LATEST.md) · [All user release notes](USER-RELEASE-CHANGELOG.md). Technical development history: [latest](DEVELOPER-CHANGELOG-LATEST.md) and [cumulative](DEVELOPER-CHANGELOG.md). These histories were added in a documentation-only supplement after the executable release.
+
 ## Install and validate
 
 1. Back up your Zotero library or use a disposable attachment for first testing. Keep your existing installation in place. Do not uninstall it solely to upgrade.

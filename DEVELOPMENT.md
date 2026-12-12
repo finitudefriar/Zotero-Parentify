@@ -2,7 +2,7 @@
 
 ## Purpose and constraints
 
-Standalone Zotero plugin for contextual attachment-to-parent construction. Target: Zotero 10.0.10 (64-bit), Windows; manifest range 10.0.10–10.0.* is a declaration, not a certification of the entire range. Product Parentify for Zotero, add-on ID `parent-builder@harmoni.local`, preference namespace `extensions.parentbuilder.`, shortcut Ctrl+Alt+P. Preserve user data, IDs, files, annotations, collections, preferences, and approved contextual workflows. No new runtime dependency. PDPDS 1.0, PPDEG 1.1, General Design Principles 2.0, Product Development Philosophy 2.0, and supplementary cross-case instructions govern subsequent work; approved D01–D33 remain binding. Review before implementation; new scope/authority where consequential.
+Standalone Zotero plugin for contextual attachment-to-parent construction. Target: Zotero 10.0.10 (64-bit), Windows; manifest range 10.0.10–10.0.* is a declaration, not a certification of the entire range. Product Parentify for Zotero, add-on ID `parent-builder@harmoni.local`, preference namespace `extensions.parentbuilder.`, shortcut Ctrl+Alt+P. Preserve user data, IDs, files, annotations, collections, preferences, and approved contextual workflows. No new runtime dependency. PDPDS 1.1, PPDEG 1.2, General Design Principles 2.1, Product Development Philosophy 2.1, and supplementary cross-case instructions govern subsequent work (1.0.3 executable release used the preceding versions); approved D01–D33 remain binding. Review before implementation; new scope/authority where consequential.
 
 ## Architecture
 
@@ -53,3 +53,7 @@ These are the approved design decisions, not a claim that every capability is fu
 | D32–D33 | Integrated product consolidation and targeted reliability hardening; local Git-managed canonical repository with portable history |
 
 For future reviews use the current tagged baseline, the applicable approved requirements, and the evidence status, rather than automatically broadening a change to address every conceivable deficiency. Prior source lineage is captured by the baseline import; `docs/IER-v1.0.2.md` records earlier unresolved host evidence. No public distribution, new licensing, or hosting authorized.
+
+## Change documentation
+
+Maintain [User Release Changelog](USER-RELEASE-CHANGELOG.md) and [Developer Changelog](DEVELOPER-CHANGELOG.md) as the authoritative cumulative histories. Derive their `-LATEST.md` views from the latest delivered release and latest substantive development cycle respectively. Preserve historical entries and distinguish unverified conditions and reconstructed evidence. Keep user notes practical, developer entries materially comprehensive, and supporting records referenced rather than repeated. Avoid boilerplate; keep private evidence out of inappropriate distribution. The original `CHANGELOG.md` is a navigation index retained for build compatibility. The original `v1.0.3` tag identifies the executable release; the later documentation commit on `main` is the continuing source baseline.
