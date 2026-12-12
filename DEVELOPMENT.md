@@ -1,8 +1,8 @@
-# Development — Parentify 1.0.3
+# Development — Parentify 1.0.4
 
 ## Purpose and constraints
 
-Standalone Zotero plugin for contextual attachment-to-parent construction. Target: Zotero 10.0.10 (64-bit), Windows; manifest range 10.0.10–10.0.* is a declaration, not a certification of the entire range. Product Parentify for Zotero, add-on ID `parent-builder@harmoni.local`, preference namespace `extensions.parentbuilder.`, shortcut Ctrl+Alt+P. Preserve user data, IDs, files, annotations, collections, preferences, and approved contextual workflows. No new runtime dependency. PDPDS 1.1, PPDEG 1.2, General Design Principles 2.1, Product Development Philosophy 2.1, and supplementary cross-case instructions govern subsequent work (1.0.3 executable release used the preceding versions); approved D01–D33 remain binding. Review before implementation; new scope/authority where consequential.
+Standalone Zotero plugin for contextual attachment-to-parent construction. Target: Zotero 10.0.10 (64-bit), Windows; manifest range 10.0.10–10.0.* is a declaration, not a certification of the entire range. Product Parentify for Zotero, add-on ID `parent-builder@harmoni.local`, preference namespace `extensions.parentbuilder.`, shortcut Ctrl+Alt+P. Preserve user data, IDs, files, annotations, collections, preferences, and approved contextual workflows. No new runtime dependency. PDPDS 1.1, PPDEG 1.2, General Design Principles 2.1, Product Development Philosophy 2.1, and supplementary cross-case instructions govern subsequent work (1.0.3 executable release used the preceding versions); approved D01–D33 and the integrated v1.0.4 intervention remain binding. Review before implementation; new scope/authority where consequential.
 
 ## Architecture
 
@@ -16,14 +16,14 @@ Standalone Zotero plugin for contextual attachment-to-parent construction. Targe
 Restore the portable repository (no remote configured):
 
 ```sh
-git clone -b main parentify-1.0.3.git.bundle parentify
+git clone -b main parentify-1.0.4.git.bundle parentify
 cd parentify
 git tag -l
 git log --oneline --decorate
 node --test tests/*.cjs
 python -m unittest discover -s tests -p 'test_*.py'
-python build.py --output parentify-1.0.3.xpi
-python build.py --check parentify-1.0.3.xpi
+python build.py --output parentify-1.0.4.xpi
+python build.py --check parentify-1.0.4.xpi
 ```
 
 Python 3.10+ and Node.js 18+ recommended; qualification used Python 3.13.5, Node 22.16.0 and Git 2.47.3. Reproducibility is established for identical input bytes using the same documented Python/zlib environment, not arbitrary compressor versions. `manifest.json` is the release version authority; check the synchronized headings/diagnostic versions before tagging. Keep generated XPI, bundle, temporary tests and sensitive configuration out of tracked source. Git history begins at the actual supplied 1.0.2 archive (tag `baseline-v1.0.2`); earlier history is not fabricated. Git bundle is portable local history, not a hosted repository.
@@ -56,4 +56,14 @@ For future reviews use the current tagged baseline, the applicable approved requ
 
 ## Change documentation
 
-Maintain [User Release Changelog](USER-RELEASE-CHANGELOG.md) and [Developer Changelog](DEVELOPER-CHANGELOG.md) as the authoritative cumulative histories. Derive their `-LATEST.md` views from the latest delivered release and latest substantive development cycle respectively. Preserve historical entries and distinguish unverified conditions and reconstructed evidence. Keep user notes practical, developer entries materially comprehensive, and supporting records referenced rather than repeated. Avoid boilerplate; keep private evidence out of inappropriate distribution. The original `CHANGELOG.md` is a navigation index retained for build compatibility. The original `v1.0.3` tag identifies the executable release; the later documentation commit on `main` is the continuing source baseline.
+Maintain [User Release Changelog](USER-RELEASE-CHANGELOG.md) and [Developer Changelog](DEVELOPER-CHANGELOG.md) as the authoritative cumulative histories. Derive their `-LATEST.md` views from the latest delivered release and latest substantive development cycle respectively. Preserve historical entries and distinguish unverified conditions and reconstructed evidence. Keep user notes practical, developer entries materially comprehensive, and supporting records referenced rather than repeated. Avoid boilerplate; keep private evidence out of inappropriate distribution. The original `CHANGELOG.md` is a navigation index retained for build compatibility. The original `v1.0.3` tag and its documentation supplement (`9b95dad`) remain in history; `v1.0.4` identifies the current release.
+
+## Recognition and native dialog invariants
+
+`core.js` treats a recognized URL or typed identifier as an owned source span. Nested identifier-like text does not constitute independent identity evidence. Canonical locator mappings require recognized hosts and path structure; generic URLs remain locators. Normalize equivalent candidates through the existing key function, preserving independent candidates in source order. This is bounded to supported syntax and locator mappings; it is not universal bibliographic parsing. New providers or formats require representative fixtures for both positive and negative cases. The shared identity conflict and manifestation gate remains in force.
+
+`runtime.js` uses documented `nsIPromptService.select(window, title, text, list, selected)` and `promptPassword(window, title, text, pass)` signatures. See [Mozilla prompt service reference](https://firefox-source-docs.mozilla.org/toolkit/components/prompts/prompts/nsIPromptService-reference.html). The contract fixture validates arity, array contents and out parameters independently of production calls; retain the obsolete-signature negative control. Only a validated selection index authorizes the selected branch. Cancel, exceptions and invalid indices must not trigger a fallback mutation. Settings recovery catches dialog errors as well. Keep the diagnostic details limited to controlled stage labels and candidate counts/types.
+
+Recovery revalidates the selected request key and derives the typed candidate from the registry, or preserves an explicitly stored public URL. It cannot silently replace a saved request with a different type. Older schema-2 journal entries retain their format; an earlier parent fingerprint with now-excluded incidental keys can block automatic recovery, requiring manual inspection. No bulk cleanup or rewriting of saved relationships is performed.
+
+The reported Reader screenshot establishes command availability and invocation in one prior user session, but not actual v1.0.4 host acceptance. Exact ESR 140 IDL retrieval remained unavailable. Do not equate contract tests or the mock database with native behavior. Prior verification and execution records are in `docs/` and the Git history.

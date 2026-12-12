@@ -17,15 +17,65 @@ var PBCore = (() => {
  ['ads', /(?:ADS\s*:\s*|ui\.adsabs\.harvard\.edu\/abs\/)(\d{4}[a-z0-9.&]{15})/i, v=>`https://ui.adsabs.harvard.edu/abs/${v}/abstract`],
  ['lccn', /(?:LCCN\s*:\s*|lccn\.loc\.gov\/)([a-z]{0,3}\d{8,10})\b/i, v=>`https://lccn.loc.gov/${v}`],
  ];
- function recognize(input){let t=clean(input), out=[];const add=(kind,value,url)=>{if(value&&!out.some(i=>identifierKey(i)===identifierKey({kind,value})))out.push({kind,value,url});};if(!t)return out;
-  for(let [kind,re,url] of registry){for(let m of t.matchAll(new RegExp(re.source,re.flags+'g'))){let v=m[1]||m[0];if(kind==='jstor')v=v.replace(/\.pdf$/i,'');if(kind==='pmcid')v=v.toUpperCase();add(kind,v,url(v));}}
-  if(/^\d{4}\.\d{4,5}(v\d+)?$/i.test(t)||/^[a-z][a-z.\-]+\/\d{7}(v\d+)?$/i.test(t))add('arxiv',t,`https://arxiv.org/abs/${t}`);
-  if(/^w\d{3,7}$/i.test(t))add('nber',t.toLowerCase(),`https://www.nber.org/papers/${t.toLowerCase()}`);
-  for(let m of t.matchAll(/10\.\d{4,9}\/[\w.\-;()/:+%<>]+/gi)){let v=doi(m[0]);add('doi',v,`https://doi.org/${v}`);}
-  for(let m of t.matchAll(/(?:ISBN(?:-1[03])?\s*:?\s*)?\b(?:97[89][\d\s-]{10,19}|\d[\d-]{8,15}[\dX])\b/gi)){let v=isbn(m[0].replace(/^ISBN(?:-1[03])?\s*:?\s*/i,''));if(v)add('isbn',v,`https://openlibrary.org/isbn/${v}`);}
-  for(let m of t.matchAll(/https?:\/\/[^\s<>"']+/gi)){let u=m[0].replace(/[.,;]+$/,'');if(!out.some(i=>i.kind!=='isbn'&&(u.includes(i.value)||i.kind==='jstor'&&/jstor\.org\/stable/.test(u)))){try{let a=new URL(u);if(!a.username&&!a.password&&a.hostname.includes('.')&&!/^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(a.hostname))add('url',u,u);}catch{}}}
-  return out;
+ // Recognize identifiers by their source spans. URLs own their complete span;
+ // only a known canonical locator may assert a typed identity within that span.
+ // A DOI owns its suffix, even when that suffix happens to pass ISBN validation.
+ function recognize(input){
+  let t=clean(input), hits=[], spans=[];if(!t)return [];
+  const overlaps=(start,end)=>spans.some(s=>start<s.end&&end>s.start);
+  const occupy=(start,end)=>spans.push({start,end});
+  const add=(kind,value,url,start)=>{if(value)hits.push({kind,value,url,start});};
+  const fromRegistry=(kind,m,url,start)=>{let v=m[1]||m[0];if(kind==='jstor')v=v.replace(/\.pdf$/i,'');if(kind==='pmcid')v=v.toUpperCase();add(kind,v,url(v),start);};
+  // Exact host and path rules prevent a generic URL or lookalike hostname from
+  // asserting an identifier merely because it contains an identifier-like token.
+  const canonical={
+   jstor:['jstor.org',/^\/stable\/(?:pdf\/)?[a-z0-9.\-]+(?:\/|$)/i],
+   arxiv:['arxiv.org',/^\/(?:abs|pdf|html)\/(?:\d{4}\.\d{4,5}(?:v\d+)?|[a-z][a-z.\-]+\/\d{7}(?:v\d+)?)(?:\.pdf)?\/?$/i],
+   nber:['nber.org',/^\/(?:papers|working-papers)\//i],
+   ssrn:['papers.ssrn.com',/^\/sol3\/papers\.cfm$/i],
+   pmcid:['pmc.ncbi.nlm.nih.gov',/^\/articles\/PMC\d{4,12}(?:\/|$)/i],
+   pmid:['pubmed.ncbi.nlm.nih.gov',/^\/\d{4,10}(?:\/|$)/],
+   handle:['hdl.handle.net',/^\/\d+(?:\.\d+)*\//],
+   ads:['ui.adsabs.harvard.edu',/^\/abs\//i],
+   lccn:['lccn.loc.gov',/^\/[a-z]{0,3}\d{8,10}(?:\/|$)/i]
+  };
+  for(let m of t.matchAll(/https?:\/\/[^\s<>"']+/gi)){
+   let u=m[0].replace(/[.,;]+$/,'');while(u.endsWith(')')&&(u.match(/\)/g)||[]).length>(u.match(/\(/g)||[]).length)u=u.slice(0,-1);
+   occupy(m.index,m.index+m[0].length);
+   try{let a=new URL(u);if(a.username||a.password||!a.hostname.includes('.')||/^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|0\.)/i.test(a.hostname))continue;
+    let host=a.hostname.toLowerCase().replace(/^www\./,''), path=a.pathname, found=false;
+    if(['doi.org','dx.doi.org'].includes(host)){let raw=path.slice(1);try{raw=decodeURIComponent(raw);}catch{}let v=/^10\.\d{4,9}\//i.test(raw)&&doi(raw);if(v&&v===raw.toLowerCase()){add('doi',v,`https://doi.org/${v}`,m.index);found=true;}}
+    if(!found&&host==='openlibrary.org'){let match=path.match(/^\/isbn\/([0-9X-]+)\/?$/i),v=match&&isbn(match[1]);if(v){add('isbn',v,`https://openlibrary.org/isbn/${v}`,m.index);found=true;}}
+    if(!found)for(let [kind,re,url] of registry){let rule=canonical[kind];if(!rule||host!==rule[0]||!rule[1].test(path))continue;
+     // Only SSRN uses a query parameter as its canonical identifier.
+     let valueText=host+path;if(kind==='ssrn'){let v=a.searchParams.get('abstract_id')||a.searchParams.get('abstract');if(!/^\d{4,10}$/.test(v||''))continue;valueText='SSRN: '+v;}
+     if(kind==='jstor')valueText=valueText.replace(/\/$/,'');
+     let match=valueText.match(re);if(match){fromRegistry(kind,match,url,m.index);found=true;break;}
+    }
+    if(!found)add('url',u,u,m.index);
+   }catch{}
+  }
+  // Compare candidate spans before choosing interpretations. The outer token
+  // wins over an embedded token; a labelled handle can therefore stay a handle.
+  let typed=[];
+  for(let m of t.matchAll(/10\.\d{4,9}\/[\w.\-;()/:+%<>]+/gi))typed.push({kind:'doi',m});
+  for(let [kind,re,url] of registry)for(let m of t.matchAll(new RegExp(re.source,re.flags+'g')))typed.push({kind,m,url});
+  for(let {kind,m,url} of typed.sort((a,b)=>a.m.index-b.m.index||b.m[0].length-a.m[0].length)){
+   let end=m.index+m[0].length;if(overlaps(m.index,end))continue;
+   if(kind==='doi'){let v=doi(m[0]);if(!v)continue;add(kind,v,`https://doi.org/${v}`,m.index);}else fromRegistry(kind,m,url,m.index);
+   occupy(m.index,end);
+  }
+  if(/^\d{4}\.\d{4,5}(v\d+)?$/i.test(t)||/^[a-z][a-z.\-]+\/\d{7}(v\d+)?$/i.test(t))add('arxiv',t,`https://arxiv.org/abs/${t}`,0);
+  if(/^w\d{3,7}$/i.test(t))add('nber',t.toLowerCase(),`https://www.nber.org/papers/${t.toLowerCase()}`,0);
+  // Mask owned spans with non-whitespace separators so a numeric match cannot
+  // consume a fragment of a DOI or URL together with a later independent ISBN.
+  let remaining=t;for(let {start,end} of spans)remaining=remaining.slice(0,start)+'#'.repeat(end-start)+remaining.slice(end);
+  for(let m of remaining.matchAll(/(?:ISBN(?:-1[03])?\s*:?\s*)?\b(?:97[89](?:[\s-]*\d){10}|\d(?:[\s-]*\d){8}[\s-]*[\dX])\b/gi)){
+   if(overlaps(m.index,m.index+m[0].length))continue;let v=isbn(m[0].replace(/^ISBN(?:-1[03])?\s*:?\s*/i,''));if(v)add('isbn',v,`https://openlibrary.org/isbn/${v}`,m.index);
+  }
+  let seen=new Set(),out=[];for(let {kind,value,url} of hits.sort((a,b)=>a.start-b.start)){let k=identifierKey({kind,value});if(k&&!seen.has(k)){seen.add(k);out.push({kind,value,url});}}return out;
  }
+
  const year=x=>String(x??'').match(/\b(?:1[5-9]\d{2}|20\d{2}|21\d{2})\b/)?.[0]||'';
  const creatorName=c=>clean(c.name||[c.firstName,c.lastName].filter(Boolean).join(' '));
  const author=c=>{if(typeof c==='string'){let a=clean(c);if(a.includes(',')){let [lastName,...f]=a.split(',');return {firstName:clean(f.join(',')),lastName:clean(lastName),creatorType:'author'};}return {name:a,creatorType:'author'};}return c.family?{firstName:c.given||'',lastName:c.family,creatorType:'author'}:{name:clean(c.name||c.literal||''),creatorType:'author'};};

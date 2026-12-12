@@ -3,8 +3,8 @@ var ParentifyIntegration = function({Z,C,ID,P,get,set,run,isAttachment,log,rootU
  const paneID='parentify-preferences', action='Build Parent Item', def='Ctrl+Alt+P';
  const windows=new Map(), readerDocs=new Map(), handlers=[], menus=[], nodes=new Set(), popupCleanups=new Set();
  let stopped=false,pane=null,observer=null;
- const status={bootstrap:'initialized',readerMenu:'pending',readerPopup:'pending',readerToolbar:'pending',libraryMenu:'pending',toolsMenu:'pending',preferences:'pending',attachmentFields:'waiting for window',shortcut:'waiting for window',readerKeys:'waiting for Reader',lastReaderEvent:'none',lastFieldEvent:'none',lastDispatch:'none',lastOperation:'none'};
- function report(){return ['Parentify 1.0.3',`Zotero: ${Z.version||'unknown'}`,`Platform: ${Z.platform||'unknown'}`,`Shortcut: ${get('shortcutEnabled','true')==='false'?'disabled':get('shortcut',def)}`,...Object.entries(status).map(([k,v])=>`${k}: ${v}`)].join('\n');}
+ const status={bootstrap:'initialized',readerMenu:'pending',readerPopup:'pending',readerToolbar:'pending',libraryMenu:'pending',toolsMenu:'pending',preferences:'pending',attachmentFields:'waiting for window',shortcut:'waiting for window',readerKeys:'waiting for Reader',lastReaderEvent:'none',lastFieldEvent:'none',lastDispatch:'none',lastOperation:'none',recognition:'none','identifier selection':'none',resolution:'none','parent selection':'none','recovery selection':'none',persistence:'none'};
+ function report(){return ['Parentify 1.0.4',`Zotero: ${Z.version||'unknown'}`,`Platform: ${Z.platform||'unknown'}`,`Shortcut: ${get('shortcutEnabled','true')==='false'?'disabled':get('shortcut',def)}`,...Object.entries(status).map(([k,v])=>`${k}: ${v}`)].join('\n');}
  function mark(k,v){status[k]=v;try{set('diagnostics',report());}catch{}}
  function fail(k,e){mark(k,'failed ('+(e?.name||'Error')+')');log(e);}
  function guard(k,f){try{return f();}catch(e){fail(k,e);}}
@@ -59,5 +59,5 @@ var ParentifyIntegration = function({Z,C,ID,P,get,set,run,isAttachment,log,rootU
   try{pane=await Z.PreferencePanes.register({pluginID:ID,id:paneID,label:'Parentify',src:rootURI+'preferences.xhtml',scripts:[rootURI+'preferences.js'],stylesheets:[rootURI+'preferences.css'],image:rootURI+'icons/parentify.svg'});if(stopped){Z.PreferencePanes.unregister(pane);pane=null;}else mark('preferences','registered');}catch(e){fail('preferences',e);}
  }
  function stop(){stopped=true;for(let [w] of windows)detach(w);for(let [d] of readerDocs)unbindDoc(d);for(let [type,fn] of handlers)try{Z.Reader.unregisterEventListener(type,fn);}catch{}for(let id of menus)try{Z.MenuManager.unregisterMenu(id);}catch{}if(observer!==null)try{Z.Notifier.unregisterObserver(observer);}catch{}if(pane)try{Z.PreferencePanes.unregister(pane);}catch{}for(let clean of popupCleanups)try{clean();}catch{}popupCleanups.clear();for(let n of nodes)try{n.remove();}catch{}nodes.clear();handlers.length=menus.length=0;delete Z.Parentify;mark('bootstrap','stopped');}
- return {start,stop,attach,detach,operation:s=>mark('lastOperation',s)};
+ return {start,stop,attach,detach,operation:s=>mark('lastOperation',s),detail:(k,v)=>mark(k,v),resetDetails:resuming=>{for(let k of ['recognition','identifier selection','resolution','parent selection','persistence'])status[k]='none';if(!resuming)status['recovery selection']='none';mark('lastOperation','started');}};
 };

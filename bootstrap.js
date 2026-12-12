@@ -1,9 +1,9 @@
-/* Parentify 1.0.3. Zotero owns this privileged sandbox. */
+/* Parentify 1.0.4. Zotero owns this privileged sandbox. */
 var PB, alive=false;
 function startup({rootURI}) {
   alive=true;
   // Zotero awaits startup while initializing. Do not await its own readiness here.
-  Services.prefs.setStringPref('extensions.parentbuilder.diagnostics', 'Parentify 1.0.3\nBootstrap: waiting for initialization');
+  Services.prefs.setStringPref('extensions.parentbuilder.diagnostics', 'Parentify 1.0.4\nBootstrap: waiting for initialization');
   Promise.resolve(Zotero.initializationPromise).then(async () => {
     if(!alive)return;
     Services.scriptloader.loadSubScript(rootURI+'core.js',globalThis);
@@ -16,7 +16,7 @@ function startup({rootURI}) {
     if(alive)for(const w of Zotero.getMainWindows())PB.attach(w);
   }).catch(e=>{
     if(!alive)return;
-    Services.prefs.setStringPref('extensions.parentbuilder.diagnostics','Parentify 1.0.3\nBootstrap: failed ('+(e.name||'Error')+')');
+    Services.prefs.setStringPref('extensions.parentbuilder.diagnostics','Parentify 1.0.4\nBootstrap: failed ('+(e.name||'Error')+')');
     Zotero.logError(e);
   });
 }

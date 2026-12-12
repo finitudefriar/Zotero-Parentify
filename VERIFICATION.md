@@ -1,43 +1,40 @@
-# Verification — Parentify 1.0.3
+# Verification — Parentify 1.0.4
 
-## Evidence and qualification
+Baseline: canonical documentation bundle commit `9b95dad` and v1.0.3 installer SHA-256 `ebc34fec2d91e82018ed61a5a5fc18380ef8c8baeeb8bc28b098d2f28fd86f63`. Actual baseline validator passed and 17/17 payload files corresponded; all 81 Node and 5 Python baseline tests passed. Linux container, Node 22.16.0, Python 3.13.5/zlib 1.3.1, Git 2.47.3. No installed Zotero executable was found. Exact ESR 140 IDL retrieval failed; current [Mozilla prompt documentation](https://firefox-source-docs.mozilla.org/toolkit/components/prompts/prompts/nsIPromptService-reference.html) supports the signatures and provides the independent mock contract. No changed acquisition route was available, so the previous unsuccessful Zotero download was not repeated.
 
-Actual baseline files: supplied source archive SHA-256 `52f2b4bc678d4c1cd959ee6d903f0a9d6185c4bbf38a7668ec2d1f3406f134ee`; supplied XPI SHA-256 `17c28843302861dba4876c2f0a61d7eba8472070469a581644eb610f3bce6d82`. The archive and XPI matched all 17 packaged files; baseline Node suite passed 48/48. Historical host source references and acceptance status are preserved in `docs/VERIFICATION-v1.0.2.md`.
+## Targeted acceptance evidence
 
-Execution environment: Python 3.13.5, Node.js 22.16.0, Git 2.47.3; Linux container. No installed Zotero executable found. One bounded official Zotero 10.0.10 download feasibility attempt via HTTPS HEAD failed at DNS resolution (`curl: (6) Could not resolve host: download.zotero.org`). No native desktop, live provider, real database transaction, or actual filesystem rename test was performed. Simulations inject failures into a mock store and mock preferences; they are not proof of Zotero transaction durability. Desktop-validation build under D31-B only. For valuable annotated material use a disposable attachment or a backed-up isolated profile first.
-
-## T01–T22: inherited runtime requirements
-
-All 22 actual host acceptance conditions remain outstanding. Earlier partial evidence (see archived v1.0.2 report) and retained tests do not establish native behaviour.
-
-| ID | Actual host test still required |
+| Check | Result and evidence |
 |---|---|
-| T01–T02 | Upgrade existing installation, restart and initialize |
-| T03–T05 | Reader ISBN, DOI and no-selection context menu through correct invocation |
-| T06–T08 | Attachment filename identifier, ordinary filename, title and URL menu; native editing preserved |
-| T09–T10 | Attachment item-row command; native settings page and icon |
-| T11–T13 | Shortcut recording, disable/reset, persistence across restart |
-| T14–T16 | Reader and Library shortcut; no stale context across documents |
-| T17–T19 | End-to-end parent creation/reuse, original attachment and annotations/collections preserved |
-| T20–T22 | Disable/uninstall cleanup, light/dark native UI, coexistence with other plugins |
+| T41–T42 | Exact reported DOI and representative ISBN-shaped suffixes return a single DOI; embedded PMID and PMCID tokens also excluded. Pure logic and simulated Reader workflow passed. |
+| T43 | Canonical DOI URLs, encoded path and equivalent bare forms deduplicate; ISBN-10/13 and canonical ISBN locator deduplicate. Pass. |
+| T44–T45 | Independently supplied DOI, ISBN and generic URL candidates retained; nonfirst real candidate selected in simulation. Pass. |
+| T46 | Generic URLs, lookalike hosts, query parameters and unsupported canonical-looking paths do not assert incidental or truncated identities. Pass. |
+| T47 | Metadata and attachment evidence no longer acquire the false ISBN key from DOI/URL; existing conflict tests retained. Pass. |
+| T48–T49 | Independently documented five-argument selection contract checked in mock. Negative control rejects old six-argument call and malformed array/output arguments. Pass. |
+| T50–T52 | Identifier, existing-parent and recovery selection exercised; successful selection, cancellation and exceptions; nonfirst identifier/parent verified. Pass in simulation. |
+| T53 | Invalid, unset, negative, noninteger and out-of-range selected indices stop operations; tests confirm no unintended transaction. Pass. |
+| T54 | Recovery retains chosen DOI, valid cached request and previous safeguards; mismatched keys stop with unchanged history. Pass in simulation. Older parent fingerprints may require manual inspection. |
+| T55 | Text prompt, confirm, alert and password signatures checked by independent documented mock contract; optional AI credential simulated without persistence. Pass under documented contract, native ESR execution unverified. |
+| T56 | Controlled recognition, selection, resolution and persistence diagnostics checked without identifier values or secret disclosure. Pass in simulation. |
+| T57 | Existing regression suite retained, including original attachment identity, annotations, collection preservation, duplicate and recovery controls. Pass in mock store, not a live database. |
+| T58 | Manifest/version, exact payload, release checks, canonical histories and derived views, Git portability, source/bundle reproduction; final independent qualification checks accompany release manifest. |
 
-For actual qualification use the README procedure, capturing the diagnostic report and exact failure stage. In addition, simulate interruption around save and rename in an isolated profile only, compare actual relationship before retry, and check provider responses using representative identifiers. Avoid deliberately interrupting a valuable library.
+Final planned suite: 121 Node tests and 5 Python tests (126 total). 40 additional Node tests; 86 baseline tests retained, with strengthened runtime prompt test doubles. Initial revised Node group passed 119/119; one bounded refinement added exact locator boundary checks and reset stale recovery diagnostic state, then 121/121 passed. JS syntax, XML/resource validation, archive CRC and deterministic build checks accompany package qualification. No actual network metadata query or Zotero native operation is claimed.
 
-## T23–T40: new verification
+## Inherited desktop acceptance
 
-| ID | Evidence and outcome |
+The screenshot from the previous user session establishes that the Reader menu and invocation can work in that session. It does not establish actual acceptance of this release. T01–T22 remain open as actual v1.0.4 desktop tests. See `docs/VERIFICATION-v1.0.2.md` and `docs/VERIFICATION-v1.0.3.md` for the detailed prior matrices and limitations.
+
+| IDs | Outstanding actual host checks |
 |---|---|
-| T23–T24 | Python disposable-source reconstruction and timestamp-independence tests: pass |
-| T25–T26 | Altered archive payload and version-drift negative tests: correctly rejected |
-| T27–T30 | Node identity tests cover normalized DOI/ISBN, typed namespaces, overlapping/contradictory evidence, cross-namespace aliases, arXiv versions, and containing-volume ISBN: pass. No live metadata validation. |
-| T31–T32 | Mock retry with changed request, failure between journal writes, same-request candidate reuse and revalidation: pass |
-| T33 | Mock journal-write failure after DB write reconciles planned parent without repeat transaction; unexpected relationship blocks; rename/navigation independently recover: pass. No real DB durability evidence. |
-| T34 | Mock old candidate without provenance re-resolved; unknown legacy commit and malformed journal fail closed: pass |
-| T35 | Manifest ID/range/update URL and unchanged preference namespace checked; actual upgrade pending T01/T13 |
-| T36 | Source/XPI exact payload, manifest icon references, source script references, XML and version headings checked: pass |
-| T37 | Focused source and test inventory, credential-pattern check, network/log/journal review; no embedded real credentials identified. No license assigned or publication. DNS/redirect and upstream service policies not comprehensively audited. |
-| T38–T40 | Actual Git baseline import, revision commit/tag, bundle restoration and rebuild; release manifest and checksums accompany deliverables |
+| T01–T02 | Upgrade, restart and initialization |
+| T03–T05 | Reader ISBN, DOI, no-selection menu and complete invocation |
+| T06–T10 | Filename/title/URL field context, native editing, item-row command and settings |
+| T11–T16 | Shortcut recorder, disable/reset, persistence, Reader/Library context and stale selection |
+| T17–T19 | Parent construction/reuse, original attachment identity, annotations and collections |
+| T20–T22 | Cleanup, theme rendering and plugin coexistence |
 
-Suite totals: 81 Node tests (48 retained and 33 new), 5 Python tests. JS syntax, XML, manifest and archive checks passed. Final verification also compares restored-source build to distributed XPI; see external release manifest for exact checksums. The tests cover shared mechanisms rather than just the originally discovered PMID or stale-candidate cases.
+First check the reported DOI on a disposable attachment. It should bypass the identifier chooser, while attachment identity review may still be required. Test two distinct identifiers and cancel; then choose the intended one. Test ordinary filename input and resume an existing unfinished operation. Check attachment identity and library changes before repeating. If a failure remains, copy diagnostics before another attempt. Do not deliberately interrupt a valuable library.
 
-Residual limitations: exact cause of original missing Reader command remains unresolved at host level; private Reader state and native editable-text popup/keyboard integration unqualified. Existing resolver availability, SSRN/RePEc/ADS/LCCN and arbitrary landing-page accuracy remain conditional. Typed identifier policies are conservative, not universal bibliographic identity proofs; unresolved ambiguity may require manual review. Cross-namespace descriptive matching is still evidence-limited. Legacy journal commits without sufficient provenance halt for inspection. Recovery state is local, not a transactional mirror of the Zotero database. Source license and public branding clearance are unresolved; private validation only.
+Residual limitations: exact native dialog and password behavior, live providers, real transaction durability and filesystem behavior remain unverified. Parser coverage is limited to supported identifier syntax and canonical locator mappings, not arbitrary scholarly URLs. Unknown URLs remain locators, not verified identifiers. Older recovery fingerprints that contained now-excluded keys may block automatic recovery; preserve the journal and inspect the actual parent. Existing licensing, trademark, URL network guard and upstream provider limitations remain unchanged. Desktop-validation build only.
