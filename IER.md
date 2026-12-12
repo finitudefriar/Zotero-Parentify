@@ -1,21 +1,13 @@
-# Implementation Execution Record — Parentify 1.0.2
+# Implementation Execution Record — Parentify 1.0.3
 
-Baseline: Zotero Parent Builder 1.0.1. Approved IES R01–R12 / D01–D31. Status: implemented but partially verified; desktop-validation build under D31-B. No claim of completed desktop acceptance.
+**Status:** Implemented but partially verified; desktop-validation build. Baseline 1.0.2. Approved D01–D33 and R13–R24 govern this work; T01–T22 remain open at actual host boundary.
 
-## Packages
+**Delivered:** installable XPI; canonical source archive; local Git repository history via portable bundle (`main`, `baseline-v1.0.2`, `v1.0.3`); README, CHANGELOG, DEVELOPMENT, VERIFICATION, this record; external release manifest. No hosted publication. Git history begins at a truthful import, not an invented development history. Source is authoritative; packages generated separately.
 
-- WP01 core integration: new bootstrap and independent UI adapter, Reader and attachment-specific menu routes, current selection and shortcut controller; original metadata core preserved.
-- WP02 configuration and identity: native pane, shortcut recorder, settings bridge, diagnostics, brand and icon assets, preserved internal ID and preferences.
-- WP03 qualification: archive validation, regression/simulation, icon rendering inspection, documentation and packaging.
+**Material changes:** reproducible archive entries and exact source/version/resource validation; common identifier normalization and contradiction gate; conservative review for ambiguous attachment and duplicate identity; schema-2 request-bound recovery state, planned-parent reconciliation, independently recoverable rename/reveal, legacy and corrupted journal handling; normalized chosen identifier rather than full selection in successful resolution journal entries; reduced provider error logging exposure; synchronized version and documented lineage/rights. Icon, preference namespace, plugin ID and UI architecture retained. No new runtime dependency. Identifier conflicts may require manual review rather than silent reuse. Critical persistence entries protected from routine journal eviction. Decisions were made within authorized shared-mechanism scope. No separate license or hosted update service added.
 
-## Governance
+**Verification:** actual baseline XPI/source correspondence 17/17 and 48/48 baseline tests; revised 81/81 Node and 5/5 Python tests; actual build and payload checks; Git history/bundle/source restore and package reproduction checks documented in release manifest. Exact desktop acceptance and live provider behavior not verified. Mock tests are not real Zotero database or interruption tests. The current host cannot acquire Zotero: DNS failure in bounded official-download attempt. See VERIFICATION.md for acceptance matrix and limitations.
 
-I=P3, M=P3, V=P4, G3. Proxy mode; no reliable allowance telemetry. Three packages, focused source-contract investigation and implementation, planned automated verification with one refinement/reverification cycle (field-scoped selection, independent settings registration, menu icons, cleanup and expanded tests). No unapproved external runtime dependencies, core-provider redesign, or state migration. No hosted update channel; retain existing reserved HTTPS URL.
+**Resources:** proxy-bounded (usage allowance telemetry unavailable); P3 investigation, P3 implementation, P4 verification, G3 shared mechanisms. Three authorized work packages used: foundation/release, reliability, qualification. One focused host acquisition attempt. Initial coordinated implementation plus targeted refinement/reverification (within aggregate two-cycle limit); no repeat failed repair approach. No scope escalation. No metered percentage asserted.
 
-## Acceptance and limitations
-
-48/48 automated tests; syntax, XML, archive and icon checks pass. All live desktop T01–T22 checks remain open. No installed Zotero desktop available in this execution environment; no live providers tested. The earlier missing settings and icon omissions are corrected structurally, and field menu gate was removed. Exact Reader runtime root cause remains unresolved. Scoped native edit-menu builder and guarded private Reader selection fallback are implementation decisions within the IES; the actual native editing behaviour and cross-context access need testing. User-facing settings configuration is unified; previous recovery functions are in pane instead of separate Tools commands. Native shortcut conflicts are best-effort, not globally guaranteed. No claim of full release qualification.
-
-## Safe checkpoint
-
-Use the supplied XPI to upgrade a backed-up or disposable test profile. Start with native Settings presence and diagnostic registration report, then reproduce the original Reader and filename screenshots. If any failure occurs, provide report and observed behaviour. This build is usable for desktop acceptance, not yet verified for routine production library use. Source and v1.0.1 baseline remain preserved. See VERIFICATION.md for test status, README.md for instructions, and CHANGELOG.md for revisions.
+**Remaining action:** use isolated or backed-up Zotero 10.0.10 profile and README checklist to obtain T01–T22 host evidence; retain diagnostic output and verify actual database/attachment integrity before broad use. Investigate observed runtime defects only under an authorized revision. Licensing, branding clearance, live-provider checks and public distribution are not established.

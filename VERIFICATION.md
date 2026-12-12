@@ -1,49 +1,43 @@
-# Verification — Parentify 1.0.2
+# Verification — Parentify 1.0.3
 
-## Evidence and limits
+## Evidence and qualification
 
-Baseline: actual v1.0.1 source and XPI available locally. Core.js byte-identical. Source inspection: Zotero tag 10.0.10, Reader registration and synchronous append bridge; PreferencePanes.register and native preferences fragment load; plugin sandbox globals and awaited startup; attachmentBox.js exact `attachment-box`, `fileName`, `title`, `url` and `url-menu`; utilities_internal.js native updateEditContextMenu helper; openPreferences API. MenuManager documented registration contract. Current upstream reader repository provided corroborating evidence for primary/secondary selection-popup state; this private state is not a guaranteed tagged contract, and is guarded. No actual Zotero executable available; network retrieval from container unavailable. Windows UI, actual provider APIs and native library DB were not exercised.
+Actual baseline files: supplied source archive SHA-256 `52f2b4bc678d4c1cd959ee6d903f0a9d6185c4bbf38a7668ec2d1f3406f134ee`; supplied XPI SHA-256 `17c28843302861dba4876c2f0a61d7eba8472070469a581644eb610f3bce6d82`. The archive and XPI matched all 17 packaged files; baseline Node suite passed 48/48. Historical host source references and acceptance status are preserved in `docs/VERIFICATION-v1.0.2.md`.
 
-Sources (source contracts, not live observations):
-- https://github.com/zotero/zotero/blob/10.0.10/chrome/content/zotero/xpcom/reader.js
-- https://github.com/zotero/zotero/blob/10.0.10/chrome/content/zotero/xpcom/preferencePanes.js
-- https://github.com/zotero/zotero/blob/10.0.10/chrome/content/zotero/xpcom/plugins.js
-- https://github.com/zotero/zotero/blob/10.0.10/chrome/content/zotero/preferences/preferences.js
-- https://github.com/zotero/zotero/blob/10.0.10/chrome/content/zotero/elements/attachmentBox.js
-- https://github.com/zotero/zotero/blob/10.0.10/chrome/content/zotero/elements/editableText.js
-- https://github.com/zotero/zotero/blob/10.0.10/chrome/content/zotero/xpcom/utilities_internal.js
-- https://www.zotero.org/support/dev/zotero_8_for_developers
-- https://github.com/zotero/reader/blob/master/src/common/reader.js (upstream, not version-pinned)
+Execution environment: Python 3.13.5, Node.js 22.16.0, Git 2.47.3; Linux container. No installed Zotero executable found. One bounded official Zotero 10.0.10 download feasibility attempt via HTTPS HEAD failed at DNS resolution (`curl: (6) Could not resolve host: download.zotero.org`). No native desktop, live provider, real database transaction, or actual filesystem rename test was performed. Simulations inject failures into a mock store and mock preferences; they are not proof of Zotero transaction durability. Desktop-validation build under D31-B only. For valuable annotated material use a disposable attachment or a backed-up isolated profile first.
 
-## Completed checks
+## T01–T22: inherited runtime requirements
 
-- 48/48 Node tests (31 original pure core, 3 adapted original mock integration, 14 new integration/preferences simulations), see test-results.txt. Tests exercise startup without ready windows, independent registration failure, synchronous Reader menu append, ISBN/DOI/empty selection, supplementary popup, shortcut independent of selection popup, exact attachment field context, ordinary filename, URL popup, different Reader documents, native settings navigation, recorder changes, disable/reset, clipboard and diagnostics privacy, cleanup; original mock transactions preserve attachment identity/annotations/collections and prevent duplicate creation or mismatch mutation.
-- Syntax checks for five runtime/UI JS files and core; XML parsing for preferences fragment and SVG; package manifest required fields, icon file paths, zip layout and CRC. Original ID, version range, update_url and preference keys retained.
-- Production icon PNGs rendered and inspected at 16, 24, 32, 48, 64, 96, 128 px against light and dark flat backgrounds. Not an actual Zotero settings screenshot. Native pane markup and script statically inspected; actual layout not rendered.
+All 22 actual host acceptance conditions remain outstanding. Earlier partial evidence (see archived v1.0.2 report) and retained tests do not establish native behaviour.
 
-## T01–T22 acceptance matrix
+| ID | Actual host test still required |
+|---|---|
+| T01–T02 | Upgrade existing installation, restart and initialize |
+| T03–T05 | Reader ISBN, DOI and no-selection context menu through correct invocation |
+| T06–T08 | Attachment filename identifier, ordinary filename, title and URL menu; native editing preserved |
+| T09–T10 | Attachment item-row command; native settings page and icon |
+| T11–T13 | Shortcut recording, disable/reset, persistence across restart |
+| T14–T16 | Reader and Library shortcut; no stale context across documents |
+| T17–T19 | End-to-end parent creation/reuse, original attachment and annotations/collections preserved |
+| T20–T22 | Disable/uninstall cleanup, light/dark native UI, coexistence with other plugins |
 
-All actual desktop acceptance is outstanding. Partial evidence is recorded without implying acceptance.
+For actual qualification use the README procedure, capturing the diagnostic report and exact failure stage. In addition, simulate interruption around save and rename in an isolated profile only, compare actual relationship before retry, and check provider responses using representative identifiers. Avoid deliberately interrupting a valuable library.
 
-| ID | Partial evidence | Desktop status |
-|---|---|---|
-| T01 | Manifest ID unchanged; archive checks | Pending |
-| T02 | Bootstrap deferred-readiness simulation | Pending |
-| T03–T04 | Reader ISBN and DOI event simulations | Pending |
-| T05 | No-selection menu simulation | Pending |
-| T06–T07 | Selected substring and ordinary field simulations | Pending |
-| T08 | Title/URL mock dispatch and native-helper source | Pending |
-| T09 | Library menu command integration mock | Pending |
-| T10 | Preference registration mock; XML/icon checks | Pending |
-| T11–T12 | Shortcut recorder and immediate dispatch mocks | Pending |
-| T13 | Existing string preference keys preserved; no real restart | Pending |
-| T14–T15 | Reader and Library shortcut simulations | Pending |
-| T16 | Different-document and cleared-selection mock | Pending |
-| T17 | Original mock create/link/select | Pending |
-| T18 | Original mock duplicate prevention | Pending |
-| T19 | Original mock attachment identity/annotation preservation | Pending |
-| T20 | Mock unregister and cleanup | Pending |
-| T21 | Raster preview inspected; native pane unrendered | Pending |
-| T22 | Native hooks used; no real coexistence test | Pending |
+## T23–T40: new verification
 
-Remaining risks: Firefox/Zotero cross-compartment Reader access, private split-view state and nested frame keyboard event propagation, editable-text native menu command target/focus, settings script load and presentation, lifecycle/upgrade cleanup, provider accessibility, file rename, actual database persistence/navigation. Exact cause of original Reader menu absence is not demonstrated. The startup blocking dependency and visibility defect have been corrected in code; evidence of actual repair awaits desktop validation.
+| ID | Evidence and outcome |
+|---|---|
+| T23–T24 | Python disposable-source reconstruction and timestamp-independence tests: pass |
+| T25–T26 | Altered archive payload and version-drift negative tests: correctly rejected |
+| T27–T30 | Node identity tests cover normalized DOI/ISBN, typed namespaces, overlapping/contradictory evidence, cross-namespace aliases, arXiv versions, and containing-volume ISBN: pass. No live metadata validation. |
+| T31–T32 | Mock retry with changed request, failure between journal writes, same-request candidate reuse and revalidation: pass |
+| T33 | Mock journal-write failure after DB write reconciles planned parent without repeat transaction; unexpected relationship blocks; rename/navigation independently recover: pass. No real DB durability evidence. |
+| T34 | Mock old candidate without provenance re-resolved; unknown legacy commit and malformed journal fail closed: pass |
+| T35 | Manifest ID/range/update URL and unchanged preference namespace checked; actual upgrade pending T01/T13 |
+| T36 | Source/XPI exact payload, manifest icon references, source script references, XML and version headings checked: pass |
+| T37 | Focused source and test inventory, credential-pattern check, network/log/journal review; no embedded real credentials identified. No license assigned or publication. DNS/redirect and upstream service policies not comprehensively audited. |
+| T38–T40 | Actual Git baseline import, revision commit/tag, bundle restoration and rebuild; release manifest and checksums accompany deliverables |
+
+Suite totals: 81 Node tests (48 retained and 33 new), 5 Python tests. JS syntax, XML, manifest and archive checks passed. Final verification also compares restored-source build to distributed XPI; see external release manifest for exact checksums. The tests cover shared mechanisms rather than just the originally discovered PMID or stale-candidate cases.
+
+Residual limitations: exact cause of original missing Reader command remains unresolved at host level; private Reader state and native editable-text popup/keyboard integration unqualified. Existing resolver availability, SSRN/RePEc/ADS/LCCN and arbitrary landing-page accuracy remain conditional. Typed identifier policies are conservative, not universal bibliographic identity proofs; unresolved ambiguity may require manual review. Cross-namespace descriptive matching is still evidence-limited. Legacy journal commits without sufficient provenance halt for inspection. Recovery state is local, not a transactional mirror of the Zotero database. Source license and public branding clearance are unresolved; private validation only.

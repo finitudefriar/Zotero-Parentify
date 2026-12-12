@@ -4,7 +4,7 @@ var ParentifyIntegration = function({Z,C,ID,P,get,set,run,isAttachment,log,rootU
  const windows=new Map(), readerDocs=new Map(), handlers=[], menus=[], nodes=new Set(), popupCleanups=new Set();
  let stopped=false,pane=null,observer=null;
  const status={bootstrap:'initialized',readerMenu:'pending',readerPopup:'pending',readerToolbar:'pending',libraryMenu:'pending',toolsMenu:'pending',preferences:'pending',attachmentFields:'waiting for window',shortcut:'waiting for window',readerKeys:'waiting for Reader',lastReaderEvent:'none',lastFieldEvent:'none',lastDispatch:'none',lastOperation:'none'};
- function report(){return ['Parentify 1.0.2',`Zotero: ${Z.version||'unknown'}`,`Platform: ${Z.platform||'unknown'}`,`Shortcut: ${get('shortcutEnabled','true')==='false'?'disabled':get('shortcut',def)}`,...Object.entries(status).map(([k,v])=>`${k}: ${v}`)].join('\n');}
+ function report(){return ['Parentify 1.0.3',`Zotero: ${Z.version||'unknown'}`,`Platform: ${Z.platform||'unknown'}`,`Shortcut: ${get('shortcutEnabled','true')==='false'?'disabled':get('shortcut',def)}`,...Object.entries(status).map(([k,v])=>`${k}: ${v}`)].join('\n');}
  function mark(k,v){status[k]=v;try{set('diagnostics',report());}catch{}}
  function fail(k,e){mark(k,'failed ('+(e?.name||'Error')+')');log(e);}
  function guard(k,f){try{return f();}catch(e){fail(k,e);}}

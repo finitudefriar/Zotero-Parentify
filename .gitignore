@@ -1,0 +1,12 @@
+# Generated artifacts and local tooling
+*.xpi
+*.bundle
+*.zip
+__pycache__/
+*.pyc
+node_modules/
+test-results.txt
+/dist/
+.env
+.env.*
+*.local.json
