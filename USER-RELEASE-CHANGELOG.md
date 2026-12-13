@@ -11,6 +11,8 @@ Install the XPI over the existing version and restart Zotero. Existing preferenc
 
 The reported error and its related recognition and dialog paths have passed automated regression tests. This remains a desktop-validation build: actual Zotero installation, provider lookup and parent creation still require confirmation. Start with a disposable attachment or backed-up profile. A confirmation may still appear if the publication identity itself needs review.
 
+**Documentation update:** The README is now the short installation and usage guide. A separate Quick Start is no longer needed. The installer is unchanged; no reinstallation is required.
+
 ## 1.0.3 — Safer matching and recovery
 
 Parentify now handles conflicting publication information more cautiously and makes interrupted operations easier to resume. Its Reader commands, Library commands and Settings layout remain as introduced in 1.0.2.

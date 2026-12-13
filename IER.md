@@ -11,3 +11,15 @@ Implemented but partially verified. Desktop-validation build; baseline `9b95dad`
 **Resources:** proxy-bounded, no reliable usage telemetry; I=P3, M=P3, V=P4, G3. Two packages used (functional reliability, verification/release); one focused source/API revalidation, initial coordinated change and verification group, one refinement/reverification cycle of the two allowed; final integrated qualification. No repeated failed repair attempt or scope escalation. No new runtime acquisition attempt after checking available executables and routes.
 
 **Remaining action:** install on a backed-up or disposable Zotero 10.0.10 profile and follow the targeted README checks. Preserve diagnostics and inspect the attachment/parent if any step fails. Older journal parent fingerprints may include now-excluded identity keys and conservatively stop recovery; do not erase evidence before inspection. Desktop T01–T22 and actual behavior of the new paths remain outstanding. See VERIFICATION.md. Public license, branding clearance and hosted distribution remain deferred.
+
+## Documentation supplement
+
+The earlier execution record above describes the executable release. Its reference to targeted README checks now points to [VERIFICATION.md](VERIFICATION.md#inherited-desktop-acceptance); the beginner README no longer assigns routine qualification to the user.
+
+This authorized documentation-only update consolidates the Quick Start into README, relocates technical/support material to existing records, adds a distinct maintainer distribution guide, and updates the four changelog views. The original installer, source archive, bundle, release tag and manifest remain unchanged. The new source snapshot, portable bundle and supplement manifest identify the later documentation commit. No software logic, version, test code, or distribution rights changed.
+
+Acceptance: inspect beginner instructions and support links, compare payload with the original release, run existing release-integrity checks, verify history and restore the new bundle, and rebuild the installer from the restored source and snapshot. The supplement manifest records the actual results. No desktop verification is performed or delegated to the user; the previous runtime blocker remains.
+
+Scope: one documentation and packaging pass with targeted verification (I=P2, M=P2, V=P2, G2; proxy-bounded, no metering available; at most two corrective cycles). No parameter revision, external publication or new executable release authorized.
+
+Direct checks completed: all five existing Python release tests passed; original XPI validation and 17/17 payload correspondence passed; historical artifact hashes and original release tag match the original manifest; prior changelog entries and latest/cumulative correspondence verified; relative documentation links checked. No runtime regression suite rerun because no executable or test inputs changed. The final restoration and independent rebuild results are recorded in the supplement manifest. No corrective cycle required.

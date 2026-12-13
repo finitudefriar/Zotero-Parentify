@@ -2,7 +2,7 @@
 
 ## Purpose and constraints
 
-Standalone Zotero plugin for contextual attachment-to-parent construction. Target: Zotero 10.0.10 (64-bit), Windows; manifest range 10.0.10–10.0.* is a declaration, not a certification of the entire range. Product Parentify for Zotero, add-on ID `parent-builder@harmoni.local`, preference namespace `extensions.parentbuilder.`, shortcut Ctrl+Alt+P. Preserve user data, IDs, files, annotations, collections, preferences, and approved contextual workflows. No new runtime dependency. PDPDS 1.1, PPDEG 1.2, General Design Principles 2.1, Product Development Philosophy 2.1, and supplementary cross-case instructions govern subsequent work (1.0.3 executable release used the preceding versions); approved D01–D33 and the integrated v1.0.4 intervention remain binding. Review before implementation; new scope/authority where consequential.
+Standalone Zotero plugin for contextual attachment-to-parent construction. Target: Zotero 10.0.10 (64-bit), Windows; manifest range 10.0.10–10.0.* is a declaration, not a certification of the entire range. Product Parentify for Zotero, add-on ID `parent-builder@harmoni.local`, preference namespace `extensions.parentbuilder.`, shortcut Ctrl+Alt+P. Preserve user data, IDs, files, annotations, collections, preferences, and approved contextual workflows. No new runtime dependency. The documentation supplement uses PDPDS 1.2, PPDEG 1.4, General Design Principles 2.1 and Product Development Philosophy 2.1; consult the latest approved parameters for subsequent work. Earlier execution records retain their historical context; approved D01–D33 and the integrated v1.0.4 intervention remain binding. Review before implementation; new scope/authority where consequential.
 
 ## Architecture
 
@@ -13,7 +13,7 @@ Standalone Zotero plugin for contextual attachment-to-parent construction. Targe
 
 ## Restore and build
 
-Restore the portable repository (no remote configured):
+Restore the portable repository (no hosted remote configured). Use the documentation-supplement bundle for the latest documentation; see [Distribution](DISTRIBUTION.md) for first-time setup and updates. To reproduce the tagged executable release from the original bundle:
 
 ```sh
 git clone -b main parentify-1.0.4.git.bundle parentify
@@ -67,3 +67,11 @@ Maintain [User Release Changelog](USER-RELEASE-CHANGELOG.md) and [Developer Chan
 Recovery revalidates the selected request key and derives the typed candidate from the registry, or preserves an explicitly stored public URL. It cannot silently replace a saved request with a different type. Older schema-2 journal entries retain their format; an earlier parent fingerprint with now-excluded incidental keys can block automatic recovery, requiring manual inspection. No bulk cleanup or rewriting of saved relationships is performed.
 
 The reported Reader screenshot establishes command availability and invocation in one prior user session, but not actual v1.0.4 host acceptance. Exact ESR 140 IDL retrieval remained unavailable. Do not equate contract tests or the mock database with native behavior. Prior verification and execution records are in `docs/` and the Git history.
+
+## User guide and support details
+
+The root [README](README.md) is the complete ordinary-user starting guide. Do not maintain a duplicate Quick Start. Owner-facing distribution instructions live in [DISTRIBUTION.md](DISTRIBUTION.md); release acceptance belongs in [VERIFICATION.md](VERIFICATION.md). Keep historical release tags immutable. The documentation supplement is a later commit on `main`; use that commit for continuing source work and `v1.0.4` for the original release.
+
+Supported identifier families are DOI, ISBN, arXiv, JSTOR, NBER, SSRN, PubMed, PMCID, RePEc, handles, repository/publisher URLs, ADS and LCCN. Provider availability is conditional. The Reader menu and shortcut work with an actionable attachment context, including no selected identifier; ordinary selected text is retained as editable input (up to 500 characters). Filename/title fields use scoped native editing menus and the URL field has its own menu. The selection popup is supplementary. In Settings, Change… records a shortcut, Escape cancels, Reset restores the default, and the checkbox enables/disables it. Changes apply immediately; OS and third-party shortcut conflicts cannot be comprehensively detected. Default filename policy preserves the original file name. There is no hosted automatic update channel.
+
+For support, use Settings → Parentify → Refresh diagnostics → Copy diagnostic report. If the settings pane is absent, a maintainer with an authorized test environment can use Help → Debug Output Logging or Help → Report Errors; check logs for private information. Bootstrap errors may prevent the pane from appearing; diagnostic state may also be stored at `extensions.parentbuilder.diagnostics` in the Config Editor. Candidate caches are bound to normalized request and attachment/parent context and expire 24 hours after retrieval (not after every retry). Older candidates without provenance are fetched anew. If a saved fingerprint or parent cannot be reconciled, retain history and inspect the actual attachment relationship before retrying. Clearing recovery history does not undo database writes; the local journal contains bibliographic records and should not be shared publicly.
