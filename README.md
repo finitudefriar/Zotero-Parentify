@@ -1,6 +1,6 @@
 # Parentify for Zotero
 
-Turn a loose PDF into a properly catalogued Zotero item. Parentify looks up a DOI, ISBN, arXiv ID, JSTOR ID or other supported identifier and links your existing attachment to its bibliographic record. (p.s. previously known as Zotero Parent Builder.)
+Turn a loose PDF into a properly catalogued Zotero item. Parentify looks up a DOI, ISBN, arXiv ID, JSTOR ID or other supported identifier and links your existing attachment to its bibliographic record. Also known previously as Zotero Parent Builder.
 
 > **Compatibility:** Zotero 10.0.10 (64-bit), Windows. Desktop operation is not yet verified. This is a private validation build, not a stable release for ordinary use. Use only in an authorized controlled test with a backed-up library.
 
