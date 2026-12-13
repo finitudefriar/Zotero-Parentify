@@ -1,12 +1,12 @@
-# Parentify for Zotero 1.0.4
+# Parentify for Zotero
 
-Turn a loose PDF into a properly catalogued Zotero item. Parentify looks up a DOI, ISBN, arXiv ID, JSTOR ID or other supported identifier and links your existing attachment to its bibliographic record.
+Turn a loose PDF into a properly catalogued Zotero item. Parentify looks up a DOI, ISBN, arXiv ID, JSTOR ID or other supported identifier and links your existing attachment to its bibliographic record. (p.s. previously known as Zotero Parent Builder.)
 
 > **Compatibility:** Zotero 10.0.10 (64-bit), Windows. Desktop operation is not yet verified. This is a private validation build, not a stable release for ordinary use. Use only in an authorized controlled test with a backed-up library.
 
 ## Install
 
-1. Download `parentify-1.0.4.xpi` from **Releases → Assets** (or use the XPI supplied to you). Do not unzip it.
+1. Download `parentify-X.X.X.xpi` from **Releases → Assets** (or use the XPI supplied to you). Do not unzip it.
 2. In Zotero, open **Tools → Plugins → gear icon → Install Plugin From File…**.
 3. Select the XPI and restart Zotero.
 
